@@ -1,6 +1,6 @@
 # DataForge Philosophical Framework
 
-**Version:** 0.1.1  
+**Version:** 0.1.2\
 **Date:** December 31, 2026  
 **Owner:** Jim Rudolph  
 **Status:** Review draft incorporating approved foundations  
@@ -43,7 +43,7 @@ The owner has approved the following hierarchy. Each document has a distinct are
 | `adr/` and future specialized specifications | Accepted architectural decisions and detailed domain requirements within their scopes. |
 | Root `AGENTS.md` | Concise instructions for coding agents, pointing to the relevant authoritative documents. |
 
-The table describes canonical repository locations. The [Product and Technical Blueprint](PRODUCT_AND_TECHNICAL_BLUEPRINT.md) summarizes and references this framework; [Decision-Making Process](DECISION_MAKING_PROCESS.md) governs evaluation and approval, and [Design System](DESIGN_SYSTEM.md) specializes visual and interaction guidance. [Project Status](PROJECT_STATUS.md) tracks current work; it is not an approval authority. The root `AGENTS.md` remains to be prepared.
+The table describes canonical repository locations. The [Product and Technical Blueprint](PRODUCT_AND_TECHNICAL_BLUEPRINT.md) summarizes and references this framework; [Decision-Making Process](DECISION_MAKING_PROCESS.md) governs evaluation and approval, and [Design System](DESIGN_SYSTEM.md) specializes visual and interaction guidance. [Project Status](PROJECT_STATUS.md) tracks current work; it is not an approval authority. See the [root agent instructions](../AGENTS.md).
 
 If documents conflict, identify the conflict, distinguish approved decisions from proposals, and resolve it through the approved decision-making process. No lower-level specification, ADR or agent instruction may silently override the mission or foundational principles. A proposal does not become binding merely because it appears in a document or implementation.
 
@@ -434,7 +434,7 @@ When downstream documents are created or revised, reference the canonical princi
 
 The product owner retains final authority. AI assistants may propose alternatives, identify tensions, generate prototypes, implement approved work and help evaluate evidence. They must distinguish established commitments from new suggestions and must not infer approval from prior enthusiasm, from a mockup or from existing code.
 
-The future root `AGENTS.md` should direct agents to this framework and the relevant decision and specification documents. Conversation memory can help recover context, but version-controlled documentation is the durable project source of truth.
+The root `AGENTS.md` directs agents to this framework and the relevant decision and specification documents. Conversation memory can help recover context, but version-controlled documentation is the durable project source of truth.
 
 DataForge should be independently developed with appropriately licensed dependencies and public, synthetic or otherwise authorized materials. No employer code, confidential data or proprietary workflows should be imported. Specific legal, security and licensing assessments belong in the relevant technical and commercial documents.
 
@@ -465,7 +465,7 @@ The following identifiers are inherited from the first Product and Technical Blu
 - [ ] Review the proposed elaborations of the three philosophies.
 - [ ] Confirm the wording and intended status of the guiding expressions and heuristics.
 - [ ] Review the proposed stewardship procedures and practical decision-review aids.
-- [ ] Confirm the integrated canonical references after copying the review bundle into the repository.
+- [ ] Confirm the integrated canonical references against the repository index.
 - [ ] Record owner approval and increment the version once review is complete.
 
 No unchecked review item invalidates an already approved foundational decision. Review is intended to formalize the remaining proposed material, not reopen every established principle unnecessarily.
@@ -476,6 +476,7 @@ No unchecked review item invalidates an already approved foundational decision. 
 | --- | --- | --- |
 | 0.1.0 | 2026-12-31 | First standalone review draft. Consolidates approved foundations and carries forward formal pillar drafts from the Product and Technical Blueprint v0.1.0. |
 | 0.1.1 | 2026-12-31 | Documentation integration: canonical paths, references and obsolete planning notes reconciled. No substantive approval or technical decision changed. |
+| 0.1.2 | 2026-12-31 | Updated repository and handoff references. |
 
 ---
 

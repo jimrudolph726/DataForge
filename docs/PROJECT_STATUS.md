@@ -1,11 +1,11 @@
 # DataForge Project Status
 
-**Version:** 0.1.1  
+**Version:** 0.1.4\
 **Last updated:** December 31, 2026  
 **Owner:** Jim Rudolph  
-**Current phase:** Phase 0 — Blueprint and documentation integration  
+**Current phase:** Phase 1 — Evaluation and spikes\
 **Canonical location:** `docs/PROJECT_STATUS.md`  
-**Status:** Initial living project-status record; documentation preparation, not production implementation authorization
+**Status:** P-01 in progress. Initial owner feedback recorded. Controlled desktop trials pending.
 
 > Give people the power of data engineering without its traditional complexity.
 
@@ -13,20 +13,19 @@
 
 DataForge is a planned commercial-quality, local-first visual data engineering platform for analysts. The project has two objectives: develop substantial software and data engineering expertise, and investigate a sustainable independent software business. Commercial success is desirable but is not the sole measure of success.
 
-The philosophical framework and decision-making methodology have been established. The four primary planning documents have been drafted and positively reviewed by the owner. The project is now consolidating those documents into a coherent, version-controlled source of truth before introducing Codex as an engineering partner.
+Jim Rudolph accepted the planning baseline for evaluation on December 31, 2026. See [Blueprint §18.3](PRODUCT_AND_TECHNICAL_BLUEPRINT.md) for the decision and its limits.
 
-**Current priority:** Review and install the integrated documentation bundle, confirm approval boundaries and repository state, then prepare the authoritative `AGENTS.md` and conduct a documentation-only Codex onboarding review. Do not begin production development or treat technology candidates as approved decisions.
+**Current priority** — Review [ADR-0001](adr/ADR-0001-gui-framework.md). Qt Quick is the preferred direction for design exploration. Production adoption remains open.
 
 | Area | Current state |
 | --- | --- |
 | Product vision and approved philosophy | Established |
-| Comprehensive planning documents | Four review drafts completed; positive owner feedback received |
-| Local Git repository | Owner reported initialization with `git init` |
-| Remote repository and document commits | Not verified; confirm private GitHub remote and committed documentation |
+| Planning baseline | Accepted for evaluation. Detailed proposals retain their individual statuses. |
+| Repository | Local main and cached origin/main matched at 0449aa2 before the closeout edits. Owner reported changing the GitHub repository to public. Live visibility and remote HEAD remain independently unverified. |
 | Interactive concept | Browser-based exploratory mockup demonstrated draggable nodes, sample transformations and execution feedback |
 | Technical architecture | Approved directional principles; specific technologies and contracts open |
 | Production application | No production implementation established in the available project record |
-| Technical experiments | Planned; no comparative benchmark or formal acceptance results recorded |
+| Technical experiments | [Headless checks recorded](research/P-01-results.md). No comparative GUI benchmark or acceptance results. |
 | Commercial validation | Not yet established; no confirmed paying demand |
 
 The mockup is design exploration, not a production implementation, a GUI framework benchmark or an accepted visual specification.
@@ -35,20 +34,19 @@ The mockup is design exploration, not a production implementation, a GUI framewo
 
 Use the following documents as the repository's source of truth. Status descriptions below are a snapshot of the available drafts and owner discussions, not a substitute for each document's approval register.
 
-| Document / intended repository path | Role | Status |
+| Document / repository path | Role | Status |
 | --- | --- | --- |
-| [`docs/PHILOSOPHICAL_FRAMEWORK.md`](PHILOSOPHICAL_FRAMEWORK.md) | Foundational authority | v0.1.1; prior draft positively reviewed |
-| [`docs/DECISION_MAKING_PROCESS.md`](DECISION_MAKING_PROCESS.md) | Decision governance | v0.1.1; prior draft positively reviewed |
-| [`docs/PRODUCT_AND_TECHNICAL_BLUEPRINT.md`](PRODUCT_AND_TECHNICAL_BLUEPRINT.md) | Comprehensive product and engineering plan | v0.1.1; prior draft spot-read and positively reviewed |
-| [`docs/DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) | Visual and experiential standards | v0.1.1; prior draft positively reviewed |
-| `docs/PROJECT_STATUS.md` | Current phase, decisions and next actions | v0.1.1; this document |
+| [`docs/PHILOSOPHICAL_FRAMEWORK.md`](PHILOSOPHICAL_FRAMEWORK.md) | Foundational authority | v0.1.2, see approval register |
+| [`docs/DECISION_MAKING_PROCESS.md`](DECISION_MAKING_PROCESS.md) | Decision governance | v0.1.2, see approval register |
+| [`docs/PRODUCT_AND_TECHNICAL_BLUEPRINT.md`](PRODUCT_AND_TECHNICAL_BLUEPRINT.md) | Comprehensive product and engineering plan | v0.1.2, evaluation baseline accepted |
+| [`docs/DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) | Visual and experiential standards | v0.1.2, see approval register |
+| `docs/PROJECT_STATUS.md` | Current phase, decisions and next actions | v0.1.4, this document |
 | [docs/adr/ADR_TEMPLATE.md](adr/ADR_TEMPLATE.md) | Reusable decision record template | v0.1.1; extracted and reconciled; conventions proposed |
-| `docs/adr/` | Individual architectural decisions | Proposed numbering exists; no accepted technical ADRs recorded |
-| `docs/research/` and `prototypes/` | Evidence and experimental implementations | Planned; create when needed |
-| `README.md` | Project introduction and documentation index | Local content not verified |
-| `AGENTS.md` (repository root) | Durable instructions for Codex | Authoritative version not yet prepared |
-
-**Integration note:** The review bundle uses the canonical blueprint filename `docs/PRODUCT_AND_TECHNICAL_BLUEPRINT.md` and relative links. The original delivered filename should be retired in the repository after verifying local changes and preserving Git history. Installation and remote state have not been verified.
+| `docs/adr/` | Individual architectural decisions | ADR-0001 proposed. No accepted technical ADRs. |
+| `docs/research/` and `prototypes/` | Evidence and experimental implementations | [P-01 screening](research/P-01-screening.md) and two prototype drafts |
+| [README.md](../README.md) | Documentation index | Reviewed |
+| [AGENTS.md](../AGENTS.md) | Repository instructions | v0.1.0 adopted by Jim Rudolph |
+| [P-01](research/P-01.md) | First experiment | Active, GUI evidence pending |
 
 The Philosophical Framework governs foundational beliefs. The Decision-Making Process governs how choices are evaluated and approved. The Blueprint governs the comprehensive plan, subject to approved decisions. The Design System, accepted ADRs and specialized specifications govern details within their scopes. `AGENTS.md` directs agents to those authorities; this status file summarizes them. Neither `AGENTS.md` nor this file silently approves or overrides another document.
 
@@ -85,33 +83,34 @@ The ten pillars are Simplicity, Modularity, Interconnectivity, Extensibility, Tr
 
 Preserve the agreed visual aspiration: **Beautiful at rest. Elegant in motion. Satisfying in execution.** Specific animations, visual tokens and interface layouts remain open. Likewise, the multi-interface architecture is a direction, not a commitment to ship every interface in the MVP.
 
-## 4. Immediate work queue
+## 4. Phase 0 evidence and next actions
 
-Complete the work in order unless the owner explicitly changes the sequence. Keep this queue small and update it as work is completed.
+| ID | Evidence as of 2026-12-31 |
+| --- | --- |
+| DOC-01–DOC-04 | Four planning drafts, status, ADR template and README integrated under canonical paths. Local link targets verified. |
+| DOC-05 | Jim Rudolph accepted the evaluation baseline and exit rule in [Blueprint §18.3](PRODUCT_AND_TECHNICAL_BLUEPRINT.md). |
+| DOC-06 | Reviewed the eight tracked Markdown files at 0449aa2. No apparent secrets or employer materials found. Jim reported public visibility for jimrudolph726/DataForge, replacing the earlier private-repository assumption. The CLI could not connect and the signed-out page returned 404. Recheck visibility and remote revision before any authorized push. |
+| DOC-07 | Jim adopted the root instructions committed at 0449aa2. |
+| ONB-01 | Read-only onboarding report delivered. It identified outdated handoff text, inconsistent exit criteria, workflow variants and unresolved scope. It highlighted inspection under lazy execution, cancellation and correctness risks. |
+| ONB-02 | Jim approved the [P-01 scope and evidence requirements](research/P-01.md) for Phase 1. |
 
-| ID | Action | State | Completion evidence |
-| --- | --- | --- | --- |
-| DOC-01 | Draft the four primary planning documents | Complete (drafts) | Four versioned Markdown artifacts; positive owner review |
-| DOC-02 | Create the living project-status record | Draft complete | This file saved and reviewed |
-| DOC-03 | Extract reusable ADR template | Complete (draft) | `docs/adr/ADR_TEMPLATE.md`, consistent with governance §7; not an accepted ADR |
-| DOC-04 | Integrate documentation | Integrated review bundle prepared; repository installation pending | Canonical filenames, working relative links, concise README index, duplicates reconciled without losing approved wording |
-| DOC-05 | Confirm review and approval boundaries | Pending | Owner accepts or revises planning baseline; remaining proposals and open decisions explicitly tracked |
-| DOC-06 | Verify Git repository state | Pending | Private remote confirmed if intended; docs committed, no secrets or proprietary materials included |
-| DOC-07 | Create authoritative `AGENTS.md` | Pending | Root file refers to canonical docs, scopes work and preserves approval boundaries |
-| ONB-01 | Introduce Codex | Pending | Documentation-only read-through; summary, inconsistencies, risks and recommended experiments; no production code |
-| ONB-02 | Approve first technical investigation | Pending | Owner-approved experiment scope, evaluation criteria and expected evidence |
+Jim Rudolph owns the decisions in §5 and the remaining proposal reviews. Engineering assistance is limited to authorized tasks.
 
-DOC-04 reconciles overlapping Blueprint sections with the standalone framework, governance and design documents in the review bundle. Verify local changes before installation. Preserve requirement and decision identifiers, relevant summaries, exact approved statements and Git history. Use references where appropriate rather than independently maintaining competing definitions. Do not silently resolve substantive disagreements; bring them to the owner.
-
-The four original transition priorities remain: complete the comprehensive Blueprint, establish version-controlled documentation, create `AGENTS.md`, and introduce Codex. The first is draft-complete, the second is in progress, and the latter two remain pending. Formal review of proposed material is still required.
+| When | Next action |
+| --- | --- |
+| P-01 | Compare Qt Quick and Widgets using the paired protocol. Retain React Flow/Tauri as an alternative under the screening note's reconsideration conditions. |
+| Before P-02 | Agree on one synthetic reference workflow from Blueprint §§7.4 and 15.2, including validation, filter, grouping and independent expected results. |
+| Before stack selection | Evaluate the core language, supported runtime versions and platforms alongside ADR-0001, ADR-0002 and ADR-0009. |
+| Before MVP scope approval | Resolve CLI parity and the extent of typed parameters under PD-001, FR-11 and FR-12. |
+| Before adopting detailed standards | Review Framework §8.1, Decision-Making Process §13.2, Blueprint §18.2 and Design System §18.3. Draft wording and ADR conventions stay proposed. |
 
 ## 5. Open decision register
 
-The following identifiers originate in Blueprint v0.1.0 §17.4. This is the canonical live tracking register; the integrated Blueprint links here. They are tracking references, not existing ADR files or accepted decisions. Keep the detailed alternatives, evidence and reasoning in each ADR once created.
+The following identifiers originate in Blueprint v0.1.0 §17.4. This is the canonical live tracking register. Linked ADRs carry their own status and reasoning. Unlinked ADR identifiers remain tracking references.
 
 | Reference | Decision | Current position | Next evidence |
 | --- | --- | --- | --- |
-| ADR-0001 | GUI framework | Qt Quick/QML + PySide6 leads; Qt Widgets and React Flow/Tauri are alternatives | P-01, P-06; usability, performance, integration and licensing |
+| [ADR-0001](adr/ADR-0001-gui-framework.md) | GUI framework | Proposed — Qt Quick/QML with PySide6. Owner preferred Widgets in the initial hands-on comparison. | P-01 and P-06, including responsiveness, accessibility, integration and distribution |
 | ADR-0002 | Primary data processing engine | Polars and DuckDB candidates | P-02; correctness, performance, memory, cancellation |
 | ADR-0003 | Dataset handles and inspection boundaries | Open; native references, Arrow and Parquet options | P-03; materialization, memory, fidelity, lineage |
 | ADR-0004 | Node contract, registry and graph model | Open | P-04, P-05; graph validation, typed contracts and versioning |
@@ -129,11 +128,11 @@ Additional open questions include initial CLI/parameter scope, supported platfor
 
 ## 6. Technical research queue
 
-The following experiments are proposed in Blueprint §15.1. All are pending; no results should be inferred from candidate preferences or the exploratory browser mockup.
+Blueprint §15.1 defines the research queue. Only P-01 has an approved scope. [Initial owner impressions](adr/ADR-0001-gui-framework.md) are qualitative. No paired benchmark results have been recorded.
 
 | Spike | Investigation | Status |
 | --- | --- | --- |
-| P-01 | Equivalent GUI/node-canvas prototypes | Proposed first technical investigation; owner approval of scope pending |
+| P-01 | Equivalent GUI/node-canvas prototypes | [Offscreen checks complete](research/P-01-results.md), controlled desktop trials pending |
 | P-02 | Polars versus DuckDB representative workloads | Pending |
 | P-03 | Dataset transfer, preview and materialization boundaries | Pending |
 | P-04 | Small headless DAG with events, failure and cancellation | Pending |
@@ -151,8 +150,8 @@ This is a compact progress view of the proposed roadmap in Blueprint §15. It do
 
 | Phase | Goal | State |
 | --- | --- | --- |
-| 0 — Blueprint | Planning baseline, canonical docs and agent onboarding | **Current** |
-| 1 — Evaluation and spikes | Evidence for foundational technical decisions | Not started |
+| 0 — Blueprint | Planning baseline, canonical docs and agent onboarding | Complete |
+| 1 — Evaluation and spikes | Evidence for foundational technical decisions | **Current** |
 | 2 — Headless vertical slice | Small correct and observable workflow without GUI dependency | Not started |
 | 3 — Interactive vertical slice | GUI and CLI share execution semantics; inspectable, responsive interface | Not started |
 | 4 — MVP completeness | Justified features, reliability, documentation and distribution prototype | Not started |
@@ -160,7 +159,7 @@ This is a compact progress view of the proposed roadmap in Blueprint §15. It do
 | 6 — Commercial release candidate | Release readiness and explicit launch decision | Not started |
 | 7 — Evidence-led expansion | New capabilities justified by demand and architecture | Future |
 
-**Phase 0 exit gate:** Planning baseline explicitly accepted or remaining proposed items acknowledged with owners and next actions; canonical documents integrated and version-controlled; agent instructions reviewed; onboarding read-through completed; first experiment scope approved. Approval of the planning baseline does not approve technical candidates. No production implementation begins merely because Codex has been introduced.
+Phase 0 met the [Blueprint §18.3 exit criteria](PRODUCT_AND_TECHNICAL_BLUEPRINT.md). Section 4 records the evidence and remaining actions.
 
 **First proposed end-to-end milestone:** Independently generated CSV inputs → join → filter → aggregate → CSV report, with graph validation, portable workflow definitions, accurate results and structured execution events. GUI/CLI parity follows when the interactive slice is ready. This is a deliberately small milestone, not the entire MVP.
 
@@ -192,7 +191,10 @@ At the end of a meaningful task, report what changed, what was actually verified
 | --- | --- | --- |
 | 0.1.0 | 2026-12-31 | Initial project-status snapshot. Consolidates four planning drafts, approved foundations, pending documentation integration, open decisions and proposed experiments. No new technical decisions accepted. |
 | 0.1.1 | 2026-12-31 | Documentation integration: canonical paths, references and obsolete planning notes reconciled. No substantive approval or technical decision changed. |
+| 0.1.2 | 2026-12-31 | Closed Phase 0 and recorded the approved Phase 1 investigation scope. |
+| 0.1.3 | 2026-12-31 | Recorded P-01 screening, prototype drafts, headless checks and missing GUI dependency. |
+| 0.1.4 | 2026-12-31 | Linked proposed ADR-0001 and recorded the distinction between owner feedback and framework preference. |
 
 ---
 
-**Current next action:** Extract and review the reusable ADR template, then integrate the documentation before preparing `AGENTS.md`.
+**Next proposed action** — Explore visual concepts using the same workflow. Keep the [paired desktop checks](research/P-01-screening.md) open for framework evaluation.

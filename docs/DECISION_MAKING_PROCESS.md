@@ -1,6 +1,6 @@
 # DataForge Decision-Making Process
 
-**Version:** 0.1.1  
+**Version:** 0.1.2\
 **Date:** December 31, 2026  
 **Owner:** Jim Rudolph  
 **Status:** Review draft incorporating approved methodology  
@@ -35,7 +35,7 @@ The detailed classifications, procedures, templates, review gates, examples and 
 | [PROJECT_STATUS.md](PROJECT_STATUS.md) | Current project phase, open decisions, work in progress and next actions; not an approval authority. |
 | Root `AGENTS.md` | Concise operating instructions for coding agents, referencing the governing documents. |
 
-These are the canonical repository paths. The [Blueprint](PRODUCT_AND_TECHNICAL_BLUEPRINT.md) references this governing process. The reusable [ADR template](adr/ADR_TEMPLATE.md) is maintained separately under these conventions; [Project Status](PROJECT_STATUS.md) tracks open decisions. Root `AGENTS.md` remains to be prepared.
+These are the canonical repository paths. The [Blueprint](PRODUCT_AND_TECHNICAL_BLUEPRINT.md) references this governing process. The reusable [ADR template](adr/ADR_TEMPLATE.md) is maintained separately under these conventions; [Project Status](PROJECT_STATUS.md) tracks open decisions. See the [root agent instructions](../AGENTS.md).
 
 If documents conflict, first establish which statements are approved, which are proposals, and which document governs the question. Surface the conflict and seek the owner's resolution before making consequential changes. A lower-level specification, ADR, code implementation or agent instruction cannot silently override the foundational framework or the approval process. Implementation is not evidence of approval.
 
@@ -297,7 +297,7 @@ An ADR is not a task ticket, a complete technical specification or a transcript 
 
 ### 7.1 Naming and organization
 
-Store ADRs under `docs/adr/` using a stable identifier and descriptive filename, for example `ADR-0001-gui-framework.md`. Allocate identifiers after checking existing records; do not reuse identifiers or create accepted records based solely on proposed numbering in the blueprint. The identifiers in the blueprint's open-decision register are provisional until integrated into the repository.
+Store ADRs under `docs/adr/` using a stable identifier and descriptive filename, for example `ADR-0001-gui-framework.md`. Check existing records and [Project Status §5](PROJECT_STATUS.md) before allocating identifiers. Preserve provisional tracking IDs. An ID alone does not establish an accepted decision.
 
 Keep one principal decision per ADR. Related decisions may cross-reference each other. If multiple choices are inseparable, describe their relationship explicitly. Use relative links to supporting repository documents and include stable external source references where applicable.
 
@@ -402,7 +402,7 @@ The project owner retains final product and architectural authority. AI assistan
 
 ### 10.1 Instructions and boundaries — proposed
 
-The future root `AGENTS.md` should direct Codex and other coding agents to this document, the Philosophical Framework and relevant accepted specifications and ADRs. It should be concise and should not reproduce the entire blueprint.
+The root `AGENTS.md` directs Codex and other coding agents to this document, the Philosophical Framework and relevant accepted specifications and ADRs. It should be concise and should not reproduce the entire blueprint.
 
 An engineering agent should:
 
@@ -540,6 +540,7 @@ Already approved foundational decisions remain approved while this expanded docu
 | --- | --- | --- |
 | 0.1.0 | 2026-12-31 | First standalone review draft. Preserves approved methodology and expands the governance, evidence, ADR, verification and AI-assisted development procedures. |
 | 0.1.1 | 2026-12-31 | Documentation integration: canonical paths, references and obsolete planning notes reconciled. No substantive approval or technical decision changed. |
+| 0.1.2 | 2026-12-31 | Updated repository and handoff references. |
 
 ---
 

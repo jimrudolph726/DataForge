@@ -1,6 +1,6 @@
 # DataForge Design System
 
-**Version:** 0.1.1  
+**Version:** 0.1.2\
 **Date:** December 31, 2026  
 **Owner:** Jim Rudolph  
 **Status:** Review draft incorporating approved design foundations  
@@ -717,7 +717,7 @@ Exact screenshots, palettes, motion values and component contracts can be mainta
 
 ### 17.3 Contributor and Codex expectations
 
-The future root `AGENTS.md` should refer contributors to this document, the Philosophical Framework, the Decision-Making Process, the relevant blueprint requirements and accepted decisions. It should direct agents to distinguish approved standards from proposals and to report what they actually tested. A generated mockup is a proposal. An implementation that compiles is not evidence of interaction quality. Human review and meaningful validation remain essential.
+The [root agent instructions](../AGENTS.md) refer contributors to this document, the Philosophical Framework, the Decision-Making Process, the relevant blueprint requirements and accepted decisions. They direct agents to distinguish approved standards from proposals and to report what they actually tested. A generated mockup is a proposal. An implementation that compiles is not evidence of interaction quality. Human review and meaningful validation remain essential.
 
 ## 18. Approval register, open decisions and review checklist
 
@@ -760,7 +760,7 @@ No GUI framework, visual tokens, final layout, animation timings, branding or re
 - [ ] Review configuration, data inspection, accessibility, recovery and security-related presentation rules.
 - [ ] Approve or revise proposed component and token conventions, acceptance criteria and design governance.
 - [ ] Confirm that exact appearance and technical choices remain open pending evidence.
-- [ ] Confirm the integrated Blueprint cross-references and canonical framework wording after repository installation.
+- [ ] Confirm the integrated Blueprint cross-references and canonical framework wording against the repository baseline.
 - [ ] Record explicit approval of the remaining proposed standards and update the version.
 
 ### 18.4 Version history
@@ -769,6 +769,7 @@ No GUI framework, visual tokens, final layout, animation timings, branding or re
 | --- | --- | --- |
 | 0.1.0 | 2026-12-31 | First standalone review draft. Preserves approved design foundations and expands visual language, canvas interaction, motion, transparency, accessibility, component patterns and design validation. |
 | 0.1.1 | 2026-12-31 | Documentation integration: canonical paths, references and obsolete planning notes reconciled. No substantive approval or technical decision changed. |
+| 0.1.2 | 2026-12-31 | Updated repository and handoff references. |
 
 ---
 

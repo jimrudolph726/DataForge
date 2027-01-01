@@ -2,7 +2,7 @@
 
 > Give people the power of data engineering without its traditional complexity.
 
-DataForge is a planned local-first visual data engineering platform for building, understanding and automating repeatable workflows. Its goals include commercial-quality craftsmanship and deep professional learning. The project is currently in Phase 0: blueprint and documentation integration. No production implementation or technical framework selection is authorized by this bundle.
+DataForge is a planned local-first visual data engineering platform for building, understanding and automating repeatable workflows. Its goals include commercial-quality craftsmanship and deep professional learning. See [Project Status](docs/PROJECT_STATUS.md) for the current phase and authorized scope.
 
 ## Documentation
 
@@ -19,6 +19,6 @@ The foundational framework and decision process govern downstream specifications
 
 ## Current priorities
 
-Review and install the integrated documentation, verify the private repository and commit state, prepare root `AGENTS.md`, and introduce Codex through a documentation-only onboarding review. Consult Project Status for the live queue. Do not begin production development before the relevant decisions and scope are approved.
+The repository includes the [agent instructions](AGENTS.md) and integrated planning documents. Follow the live queue in Project Status. Research, framework adoption and production implementation require distinct decisions.
 
 Beautiful at rest. Elegant in motion. Satisfying in execution.

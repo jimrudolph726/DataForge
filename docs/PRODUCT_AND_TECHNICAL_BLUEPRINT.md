@@ -1,10 +1,10 @@
 # DataForge
 ## Product and Technical Blueprint
 
-**Version:** 0.1.1 — integrated planning review draft  
+**Version:** 0.1.2 — integrated planning review draft\
 **Date:** December 31, 2026  
 **Owner:** Jim Rudolph  
-**Status:** Integrated review draft; not authorization to begin production implementation  
+**Status:** Planning baseline accepted for evaluation. Detailed proposals retain their individual statuses. Production implementation remains unauthorized.\
 **Canonical location:** `docs/PRODUCT_AND_TECHNICAL_BLUEPRINT.md`  
 **Intended audience:** Product owner, future contributors, and AI-assisted development agents
 
@@ -215,7 +215,7 @@ Suggested initial scenarios: monthly file reconciliation; cleaning and combining
 | Professional v1 candidate | Database source connectors, typed runtime parameters, scheduling integration, advanced reconciliation and optional trusted SQL transformations. |
 | Later | Python public API stabilization, additional connectors, custom Python execution, team functionality, cloud execution, public SDK, remote scheduling and collaboration if justified. |
 
-A narrow Python API should exist internally from the beginning to support CLI and GUI integration; exposing a stable public developer API is a separate release commitment. Schedule execution through the CLI initially rather than implementing a full scheduler. No distributed execution, multi-tenant service, AI assistant, plugin store, automatic code execution, BI dashboard builder or cloud compute in the MVP.
+A narrow internal interface is proposed for CLI and GUI integration. Python is a candidate implementation language (§11.1). A stable public API is a separate release decision. Schedule execution through the CLI initially rather than implementing a full scheduler. No distributed execution, multi-tenant service, AI assistant, plugin store, automatic code execution, BI dashboard builder or cloud compute in the MVP.
 
 ## 7.2 Core functional requirements
 
@@ -237,7 +237,7 @@ A narrow Python API should exist internally from the beginning to support CLI an
 | FR-14 | Provide core actions via keyboard-accessible alternatives and accessible status text. | Representative workflow created and executed without exclusive reliance on pointer drag. |
 | FR-15 | Include a guided sample workflow and concise help for each supported node. | New users can complete a realistic task using bundled synthetic data. |
 
-FR-12 may initially support a narrow parameter set (paths, strings, numbers, dates, booleans); advanced parameter evaluation and scheduler UX are professional-tier candidates.
+The MVP boundaries for FR-11 and FR-12 remain open under PD-001, including how to divide parameter support between the tiers in §7.1. FR-12 may initially support a narrow parameter set (paths, strings, numbers, dates, booleans); advanced parameter evaluation and scheduler UX are professional-tier candidates.
 
 ## 7.3 Proposed initial node catalog
 
@@ -268,7 +268,7 @@ flowchart LR
     G --> O[Write report CSV]
 ```
 
-Users can inspect unmatched rows and schema changes, modify a parameter, rerun the workflow, and compare the result to a known fixture. This single scenario is a useful vertical-slice test across all layers.
+Users can inspect unmatched rows and schema changes, modify a parameter, rerun the workflow, and compare the result to a known fixture. This example differs from §15.2 in validation, filtering and grouping. Before P-02, agree on one reference fixture with independently calculated results. Neither example defines an accepted test fixture.
 
 ---
 
@@ -611,7 +611,7 @@ Review dependency licensing before choosing a stack. Qt for Python has open-sour
 
 ## 14.1 Development conventions (proposed)
 
-Use a private Git repository initially. Document supported Python/OS versions, dependency installation and reproducible builds once selected. Keep application, tests and documentation versioned. Adopt a formatter, linting, type-checking strategy and clear naming conventions proportionate to project size. Avoid global mutable state, unrelated changes, catch-all exceptions that conceal problems, premature abstractions and undocumented external side effects. Prefer typed boundaries, clear error types, meaningful comments for non-obvious reasoning, and small functions with explicit contracts. Apply additional typing rigor at interfaces rather than perform annotation for its own sake.
+The owner chose a public repository on 2026-12-31. Review changes for public disclosure before any authorized push. Document supported Python/OS versions, dependency installation and reproducible builds once selected. Keep application, tests and documentation versioned. Adopt a formatter, linting, type-checking strategy and clear naming conventions proportionate to project size. Avoid global mutable state, unrelated changes, catch-all exceptions that conceal problems, premature abstractions and undocumented external side effects. Prefer typed boundaries, clear error types, meaningful comments for non-obvious reasoning, and small functions with explicit contracts. Apply additional typing rigor at interfaces rather than perform annotation for its own sake.
 
 Every change should have a purpose, reviewable scope and tests appropriate to its risk. Code review covers correctness, boundaries, security, maintainability, performance and user experience. A feature's definition of done includes documentation, relevant accessibility and failure behavior, and verification against acceptance criteria. Avoid giant AI-generated changes that the owner cannot reasonably understand.
 
@@ -658,7 +658,7 @@ Performance tests must include competing UI and computation activity. Measure st
 
 | Phase | Work | Exit gate |
 |---|---|---|
-| 0 — Blueprint | Review this draft, formalize priorities, distinguish approvals and open questions. | Owner accepts planning baseline; open decisions have next actions. |
+| 0 — Blueprint | Review this draft, formalize priorities, distinguish approvals and open questions. | Apply the Phase 0 exit criteria in §18.3. |
 | 1 — Evaluation and spikes | Compare UI stacks, data engines, node/data contracts, worker model and packaging feasibility. | Evidence documented; foundational ADRs accepted or remaining risks explicitly acknowledged. |
 | 2 — Headless vertical slice | Graph model, registry, CSV source, representative transformations, sink, events, tests, CLI and workflow format. | Known synthetic workflow executes correctly; failure and cancellation states tested; no GUI dependency. |
 | 3 — Interactive vertical slice | Canvas, inspector, save/open, shared run service, preview, keyboard paths and operational feedback. | Same workflow runs in GUI and CLI; no duplicate transformation logic; representative interaction performance verified. |
@@ -708,7 +708,7 @@ Earlier discussion suggested $149/year as one possible professional price. Treat
 
 ## 16.3 Distribution and support
 
-A private Git repository is appropriate while ownership, branding, licensing and product scope are evaluated. For a future release, evaluate code-signed installers, dependency notices, update verification, rollback/migration, payment delivery, offline activation policies and nonintrusive licensing. Prefer clear documentation, worked examples, searchable help and redacted diagnostic export to reduce repetitive support. Set support scope and update expectations honestly; avoid promising enterprise SLAs as a solo developer.
+Public repository visibility leaves the project license, branding and distribution model open. For a future release, evaluate code-signed installers, dependency notices, update verification, rollback/migration, payment delivery, offline activation policies and nonintrusive licensing. Prefer clear documentation, worked examples, searchable help and redacted diagnostic export to reduce repetitive support. Set support scope and update expectations honestly; avoid promising enterprise SLAs as a solo developer.
 
 Research channels for finding real analysts: relevant communities, independent professional networks, targeted content and demonstrations, user referrals and sample workflows. Respect community rules and privacy. Never use employer resources or customer lists to promote DataForge without permission. Avoid investing heavily in marketing before a usable product demonstrates value.
 
@@ -722,13 +722,13 @@ Keep architecture decisions, prototypes, benchmarks and tests as evidence of dat
 
 ## 17.1 Documentation as source of truth
 
-The agreed four-step transition is: (1) complete the blueprint, (2) integrate version-controlled documentation, (3) create authoritative `AGENTS.md`, and (4) introduce Codex for evaluation and prototyping. The integrated review bundle prepares step 2; repository installation, explicit approval boundaries, `AGENTS.md` and onboarding remain pending.
+The planning drafts and [agent instructions](../AGENTS.md) are in version control. The read-only onboarding review is complete. See [Project Status](PROJECT_STATUS.md) for phase evidence and outstanding work.
 
 Use the [repository documentation index](../README.md). The [Philosophical Framework](PHILOSOPHICAL_FRAMEWORK.md) governs foundational principles, [Decision-Making Process](DECISION_MAKING_PROCESS.md) governs evaluation and approval, this Blueprint governs product and technical planning, and the [Design System](DESIGN_SYSTEM.md), accepted ADRs and future specifications govern their respective details. [Project Status](PROJECT_STATUS.md) owns the current work queue and open-decision snapshot. AI conversation memory is not the authoritative store of project decisions.
 
 ## 17.2 AI-assisted development governance
 
-The owner retains final product and architecture authority. ChatGPT can support design and analysis; Codex can help research, prototype, implement, test and review. Agents should follow the approved philosophical framework and decision methodology, respect scope, distinguish proposals from decisions, and not make significant changes without review. Require evidence for claims of performance and correctness. Request small, reviewable changes, tests and explanations of significant choices. Keep the core GUI-independent and never incorporate employer material. The precise `AGENTS.md` wording will be created in the later handoff step.
+The owner retains final product and architecture authority. ChatGPT can support design and analysis; Codex can help research, prototype, implement, test and review. Agents should follow the approved philosophical framework and decision methodology, respect scope, distinguish proposals from decisions, and not make significant changes without review. Require evidence for claims of performance and correctness. Request small, reviewable changes, tests and explanations of significant choices. Keep the core GUI-independent and never incorporate employer material.
 
 ## 17.3 Approved decisions carried forward
 
@@ -770,11 +770,13 @@ Reviewed during preparation of this draft on December 31, 2026. These are vendor
 - [ ] Review the Design System objectives and proposed interaction quality criteria; defer final aesthetics until prototypes.
 - [ ] Review security, independent development, licensing and commercial assumptions.
 - [ ] Prioritize the initial research spikes and agree what evidence is sufficient for each major decision.
-- [ ] Accept or revise this planning baseline before proceeding to repository documentation and `AGENTS.md`.
+- [x] Record the planning baseline decision and unresolved items under §18.3.
 
 ## 18.3 Completion criteria for the blueprint phase
 
-A comprehensive blueprint need not settle every technical implementation choice before experimentation. The phase is complete when the owner approves the philosophical framework, product scope, engineering and design objectives, decision methodology, and a credible plan for resolving the open technical questions. Subsequent evidence updates the living blueprint and produces accepted ADRs. This draft is ready for that review; it is not yet a fully approved implementation specification.
+Phase 0 requires explicit owner acceptance of the planning baseline **and** tracking of unresolved items with owners and next actions. The canonical documents must be integrated and version-controlled, repository state reviewed, agent instructions adopted, onboarding completed and the first investigation scoped and approved.
+
+On 2026-12-31 Jim Rudolph accepted the analyst-focused, file-first evaluation scope, the engineering and design objectives and this exit rule. He adopted the [agent instructions](../AGENTS.md) and approved the [P-01 scope](research/P-01.md) for Phase 1. See [Project Status](PROJECT_STATUS.md) for the evidence and open register. This approval leaves the proposed detailed standards, MVP commitments, technology choices and production work open.
 
 ---
 
@@ -784,3 +786,4 @@ Beautiful at rest. Elegant in motion. Satisfying in execution.
 ### Integration history
 
 - 0.1.1 (2026-12-31): Consolidated repeated philosophical, governance and design content into references to canonical documents; retained technical requirements and identifiers. Original v0.1.0 remains the historical planning draft. No new approvals.
+- 0.1.2 (2026-12-31) Recorded owner acceptance for evaluation, clarified open questions and reconciled Phase 0 exit criteria.

@@ -3,7 +3,7 @@
 **Version:** 0.1.0  
 **Date:** 2026-12-31  
 **Owner:** Jim Rudolph  
-**Status:** Initial agent instructions for owner review and repository adoption  
+**Status:** Adopted by Jim Rudolph on 2026-12-31\
 **Scope:** Entire DataForge repository
 
 ## 1. Mission and role
