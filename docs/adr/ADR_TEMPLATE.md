@@ -1,6 +1,6 @@
 <!--
 DataForge — reusable Architecture Decision Record template
-Template version: 0.1.0 | December 31, 2026 | Review draft
+Template version: 0.1.1 | December 31, 2026 | Review draft
 Canonical location: docs/adr/ADR_TEMPLATE.md
 Source: ../DECISION_MAKING_PROCESS.md, sections 7–8.
 This file is a template, not an accepted architectural decision.
@@ -25,9 +25,9 @@ USAGE (remove this comment from the completed record):
 8. Remove or replace bracketed placeholders; retain explicit unknowns and
    outstanding work. Do not include credentials, sensitive or employer data.
 
-The body below reproduces the proposed standard template from governance
-section 7.2. The governing document remains authoritative until documentation
-integration establishes a single canonical template. Reconcile changes there.
+The body below is the canonical reusable template referenced by governance
+section 7.2. Its format remains proposed pending explicit owner approval.
+The governing document controls decision procedure and lifecycle.
 -->
 
 # ADR-000X: [Decision title]

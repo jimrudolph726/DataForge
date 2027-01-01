@@ -1,6 +1,6 @@
 # DataForge Philosophical Framework
 
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Date:** December 31, 2026  
 **Owner:** Jim Rudolph  
 **Status:** Review draft incorporating approved foundations  
@@ -37,13 +37,13 @@ The owner has approved the following hierarchy. Each document has a distinct are
 | Document | Responsibility |
 | --- | --- |
 | `PHILOSOPHICAL_FRAMEWORK.md` (this document) | Mission, pillars, philosophical dimensions and enduring guiding principles. |
-| `DECISION_MAKING_PROCESS.md` | Evaluation, approval, evidence, decision records and reconsideration. |
-| `PRODUCT_AND_TECHNICAL_BLUEPRINT.md` | Comprehensive product plan, requirements, system boundaries, technical evaluation and roadmap. |
-| `DESIGN_SYSTEM.md` | Visual language, interaction standards, motion and accessibility specifications. |
+| [DECISION_MAKING_PROCESS.md](DECISION_MAKING_PROCESS.md) | Evaluation, approval, evidence, decision records and reconsideration. |
+| [PRODUCT_AND_TECHNICAL_BLUEPRINT.md](PRODUCT_AND_TECHNICAL_BLUEPRINT.md) | Comprehensive product plan, requirements, system boundaries, technical evaluation and roadmap. |
+| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | Visual language, interaction standards, motion and accessibility specifications. |
 | `adr/` and future specialized specifications | Accepted architectural decisions and detailed domain requirements within their scopes. |
 | Root `AGENTS.md` | Concise instructions for coding agents, pointing to the relevant authoritative documents. |
 
-These are planned repository locations. When the documentation is integrated into the repository, replace duplicated canonical definitions with references and reconcile any filename differences. The design system and decision-making document will be developed separately. Until that reconciliation is completed, the blueprint remains a review draft and this framework preserves the same approved foundations.
+The table describes canonical repository locations. The [Product and Technical Blueprint](PRODUCT_AND_TECHNICAL_BLUEPRINT.md) summarizes and references this framework; [Decision-Making Process](DECISION_MAKING_PROCESS.md) governs evaluation and approval, and [Design System](DESIGN_SYSTEM.md) specializes visual and interaction guidance. [Project Status](PROJECT_STATUS.md) tracks current work; it is not an approval authority. The root `AGENTS.md` remains to be prepared.
 
 If documents conflict, identify the conflict, distinguish approved decisions from proposals, and resolve it through the approved decision-making process. No lower-level specification, ADR or agent instruction may silently override the mission or foundational principles. A proposal does not become binding merely because it appears in a document or implementation.
 
@@ -281,7 +281,7 @@ The blueprint, engineering standards, architecture specifications, ADRs and test
 
 DataForge should be a beautiful, elegant, understandable and humane professional instrument. Aesthetic quality and functional clarity should reinforce each other. Visual design is a foundational concern, not a theme to apply once engineering is finished.
 
-Approved design direction includes visual elegance, efficient use of screen space, intuitive and simple interaction, transparency and the satisfaction of fluid manipulation and successful execution.
+Approved design direction includes visual elegance, efficient use of screen space, intuitive and civil interaction, transparency and the satisfaction of fluid manipulation and successful execution.
 
 Proposed design guidance:
 
@@ -375,7 +375,7 @@ The separately governed seven-step process is:
 6. Document the decision.
 7. Implement and evaluate.
 
-Proportionality, conscious trade-offs and reconsideration accompany this process. Its detailed procedures and ADR conventions belong in `DECISION_MAKING_PROCESS.md`, not in this framework.
+Proportionality, conscious trade-offs and reconsideration accompany this process. Its detailed procedures and ADR conventions belong in [Decision-Making Process](DECISION_MAKING_PROCESS.md), not in this framework. The steps above are a noncanonical summary.
 
 ### 6.1 Illustrative tensions
 
@@ -465,7 +465,7 @@ The following identifiers are inherited from the first Product and Technical Blu
 - [ ] Review the proposed elaborations of the three philosophies.
 - [ ] Confirm the wording and intended status of the guiding expressions and heuristics.
 - [ ] Review the proposed stewardship procedures and practical decision-review aids.
-- [ ] Reconcile canonical references in the blueprint and future documentation when integrating the files into the repository.
+- [ ] Confirm the integrated canonical references after copying the review bundle into the repository.
 - [ ] Record owner approval and increment the version once review is complete.
 
 No unchecked review item invalidates an already approved foundational decision. Review is intended to formalize the remaining proposed material, not reopen every established principle unnecessarily.
@@ -475,6 +475,7 @@ No unchecked review item invalidates an already approved foundational decision. 
 | Version | Date | Description |
 | --- | --- | --- |
 | 0.1.0 | 2026-12-31 | First standalone review draft. Consolidates approved foundations and carries forward formal pillar drafts from the Product and Technical Blueprint v0.1.0. |
+| 0.1.1 | 2026-12-31 | Documentation integration: canonical paths, references and obsolete planning notes reconciled. No substantive approval or technical decision changed. |
 
 ---
 

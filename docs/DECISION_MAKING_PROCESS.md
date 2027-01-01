@@ -1,6 +1,6 @@
 # DataForge Decision-Making Process
 
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Date:** December 31, 2026  
 **Owner:** Jim Rudolph  
 **Status:** Review draft incorporating approved methodology  
@@ -29,13 +29,13 @@ The detailed classifications, procedures, templates, review gates, examples and 
 | --- | --- |
 | [PHILOSOPHICAL_FRAMEWORK.md](PHILOSOPHICAL_FRAMEWORK.md) | Foundational authority: mission, ten pillars and three philosophical dimensions. |
 | `DECISION_MAKING_PROCESS.md` (this document) | How decisions are evaluated, approved, recorded, verified and reconsidered. |
-| `PRODUCT_AND_TECHNICAL_BLUEPRINT.md` | Comprehensive product and engineering plan, requirements, architectural direction and development roadmap. |
-| `DESIGN_SYSTEM.md` | Specialized visual and interaction standards. |
+| [PRODUCT_AND_TECHNICAL_BLUEPRINT.md](PRODUCT_AND_TECHNICAL_BLUEPRINT.md) | Comprehensive product and engineering plan, requirements, architectural direction and development roadmap. |
+| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | Specialized visual and interaction standards. |
 | `adr/` and specialized specifications | Individual accepted decisions and detailed requirements within their scope. |
-| `PROJECT_STATUS.md` | Current project phase, open decisions, work in progress and next actions; not an approval authority. |
+| [PROJECT_STATUS.md](PROJECT_STATUS.md) | Current project phase, open decisions, work in progress and next actions; not an approval authority. |
 | Root `AGENTS.md` | Concise operating instructions for coding agents, referencing the governing documents. |
 
-These are the intended repository paths. Some documents have not yet been created; the first blueprint artifact is currently named `DataForge_Product_and_Technical_Blueprint.md`. During repository integration, reconcile that filename and replace duplicated process definitions in the blueprint with a reference to this document. Do not silently change already approved wording in the process. No existing document is modified by this draft.
+These are the canonical repository paths. The [Blueprint](PRODUCT_AND_TECHNICAL_BLUEPRINT.md) references this governing process. The reusable [ADR template](adr/ADR_TEMPLATE.md) is maintained separately under these conventions; [Project Status](PROJECT_STATUS.md) tracks open decisions. Root `AGENTS.md` remains to be prepared.
 
 If documents conflict, first establish which statements are approved, which are proposals, and which document governs the question. Surface the conflict and seek the owner's resolution before making consequential changes. A lower-level specification, ADR, code implementation or agent instruction cannot silently override the foundational framework or the approval process. Implementation is not evidence of approval.
 
@@ -301,70 +301,11 @@ Store ADRs under `docs/adr/` using a stable identifier and descriptive filename,
 
 Keep one principal decision per ADR. Related decisions may cross-reference each other. If multiple choices are inseparable, describe their relationship explicitly. Use relative links to supporting repository documents and include stable external source references where applicable.
 
-A future `docs/adr/ADR_TEMPLATE.md` may contain the template below for convenient reuse. It should remain aligned with this governing document; avoid maintaining divergent template definitions. A separate template file is not created by this draft.
+Use [ADR_TEMPLATE.md](adr/ADR_TEMPLATE.md) as the canonical reusable template. This document governs its meaning, lifecycle and approval requirements; maintain the template body only in the standalone file.
 
 ### 7.2 Standard ADR template
 
-The following proposed template extends the one in Chapter 5 of the blueprint. Sections may be shortened or marked not applicable with a reason; the record should not contain empty ceremonial prose.
-
-```markdown
-# ADR-000X: [Decision title]
-
-**Status:** Proposed
-**Created:** YYYY-MM-DD
-**Decision owner:** Jim Rudolph
-**Approved by / date:** Pending
-**Related requirement or decision:** [Reference]
-**Supersedes / superseded by:** [None or ADR reference]
-
-## 1. Context and problem
-[What problem requires a decision? Why now?]
-
-## 2. Requirements and constraints
-[Mandatory requirements, preferences, known constraints,
-success criteria and relevant approved decisions.]
-
-## 3. Alternatives
-[Credible options, including the simpler or existing approach.]
-
-| Alternative | Advantages | Limitations / risks | Evidence |
-| --- | --- | --- | --- |
-| [Option] | | | |
-
-## 4. Mission and pillar alignment
-[Material implications across the ten pillars, tensions,
-trade-offs and any unresolved conflicts.]
-
-## 5. Three-dimensional evaluation
-- Product:
-- Engineering:
-- Design:
-
-## 6. Evidence and validation
-[Research references, prototype identifiers, measurements,
-assumptions, limitations and unanswered questions.]
-
-## 7. Decision and rationale
-[Proposed or accepted choice, scope and reasons for selection.
-Explain why viable alternatives were not selected.]
-
-## 8. Consequences, risks and mitigations
-[Benefits, costs, new dependencies, maintenance burden,
-security implications and migration or reversal implications.]
-
-## 9. Acceptance criteria and verification
-[Observable success criteria, verification method and results
-or links to subsequent implementation evidence.]
-
-## 10. Reconsideration triggers
-[Conditions that justify reviewing the decision.]
-
-## 11. Related decisions and references
-[Repository links, source URLs, dates and relevant versions.]
-
-## 12. Decision history
-[Proposal, explicit approval, amendments or supersession.]
-```
+Copy the [standalone ADR template](adr/ADR_TEMPLATE.md) for each new record. Its twelve sections cover context, requirements, alternatives, philosophical alignment, the three dimensions, evidence, decision, consequences, verification, reconsideration, references and history. Sections may be shortened or marked not applicable with a reason; avoid ceremonial prose. The template conventions remain proposed pending explicit approval.
 
 ### 7.3 Minimum quality standard
 
@@ -414,7 +355,7 @@ Approval may be given explicitly in a project discussion or repository review. C
 
 ### 8.2 Decision register and implementation tracking
 
-The blueprint and future `PROJECT_STATUS.md` should provide a concise view of open questions, proposals, accepted decisions and next steps, linking to the canonical records. Avoid reproducing every ADR or creating a second source of approval authority.
+The blueprint and [Project Status](PROJECT_STATUS.md) should provide a concise view of open questions, proposals, accepted decisions and next steps, linking to the canonical records. Avoid reproducing every ADR or creating a second source of approval authority.
 
 Where useful, track implementation separately as not started, in progress, implemented pending verification, or verified. These are proposed descriptive states, not a required task management system. Verification requires evidence; do not report an accepted decision as implemented simply because it has been documented.
 
@@ -588,7 +529,7 @@ Before running the experiment, agree on the required behavior, evaluation enviro
 - [ ] Approve or revise the ADR template and record lifecycle.
 - [ ] Review AI-assisted development boundaries and implementation verification guidance.
 - [ ] Confirm that reconsideration preserves decision history and avoids unnecessary rewrites.
-- [ ] Reconcile the blueprint's Chapter 5 and proposed ADR numbering during documentation integration; establish the final repository paths.
+- [ ] Confirm integrated links and the provisional decision identifiers; check the actual repository before allocating an ADR.
 - [ ] Record explicit approval of the remaining proposed material and update the document version.
 
 Already approved foundational decisions remain approved while this expanded document is being reviewed. No technical candidate becomes accepted through approval of the methodology itself.
@@ -598,6 +539,7 @@ Already approved foundational decisions remain approved while this expanded docu
 | Version | Date | Description |
 | --- | --- | --- |
 | 0.1.0 | 2026-12-31 | First standalone review draft. Preserves approved methodology and expands the governance, evidence, ADR, verification and AI-assisted development procedures. |
+| 0.1.1 | 2026-12-31 | Documentation integration: canonical paths, references and obsolete planning notes reconciled. No substantive approval or technical decision changed. |
 
 ---
 

@@ -1,10 +1,11 @@
 # DataForge
 ## Product and Technical Blueprint
 
-**Version:** 0.1.0 — foundational planning baseline  
+**Version:** 0.1.1 — integrated planning review draft  
 **Date:** December 31, 2026  
 **Owner:** Jim Rudolph  
-**Status:** First comprehensive draft for owner review; not authorization to begin production implementation  
+**Status:** Integrated review draft; not authorization to begin production implementation  
+**Canonical location:** `docs/PRODUCT_AND_TECHNICAL_BLUEPRINT.md`  
 **Intended audience:** Product owner, future contributors, and AI-assisted development agents
 
 > Give people the power of data engineering without its traditional complexity.
@@ -50,165 +51,23 @@ All requirements, numerical targets, technology choices, pricing, file formats a
 
 # 1. Mission and philosophical framework
 
-**Status: Approved** for the mission, pillar names and ordering, and relationship among the three philosophical dimensions. The individual pillar definitions below are proposed formalizations, except that the previously endorsed transparency wording is preserved. The order is not a ranking.
+**Canonical authority:** [Philosophical Framework](PHILOSOPHICAL_FRAMEWORK.md). The mission, ten pillar names and order, and three-dimensional hierarchy are approved. The expanded formal pillar definitions retain their individual approval statuses there.
 
 ## 1.1 Mission
 
-**Give people the power of data engineering without its traditional complexity.**
-
-DataForge exists to enable people to construct, understand and repeat meaningful data workflows without first having to become experts in programming, infrastructure or vendor-specific systems. Its capabilities should grow with the user rather than demand that the user adapt to unnecessary software complexity.
+> Give people the power of data engineering without its traditional complexity.
 
 ## 1.2 The philosophical hierarchy
 
-```mermaid
-flowchart TD
-    M[Mission: our purpose] --> P[Ten pillars: our fundamental beliefs]
-    P --> PR[Product philosophy: what we build]
-    P --> EN[Engineering philosophy: how we build it]
-    P --> DE[Design philosophy: how it looks and feels]
-    PR --> R[Product requirements and user workflows]
-    EN --> A[Architecture, standards, ADRs and testing]
-    DE --> D[Design system and interaction patterns]
-    R --> DF[DataForge]
-    A --> DF
-    D --> DF
-```
-
-The mission is enduring. The ten pillars are foundational and relatively permanent. The three philosophies translate the pillars into practical guidance and may evolve deliberately. Architecture, technology and design specifications evolve as evidence and requirements change. All ten pillars apply to all three dimensions; none belongs exclusively to one.
+Mission → Ten Pillars → Product, Engineering and Design philosophies → specifications and implementation. All ten pillars inform all three dimensions. The canonical hierarchy and formal definitions are in the [Philosophical Framework](PHILOSOPHICAL_FRAMEWORK.md).
 
 ## 1.3 The Ten Pillars
 
-Each entry provides a formal statement, rationale, three-dimensional implications, anti-patterns and initial acceptance evidence. Acceptance examples are not exhaustive or final tests.
-
-### Pillar 1 — Simplicity
-
-**Formal statement (proposed):** DataForge shall make useful data engineering operations understandable and achievable with the minimum necessary cognitive and operational complexity. Sophisticated capabilities shall be composed from clear, coherent building blocks rather than imposed on every user.
-
-**Rationale:** A powerful tool is valuable only if people can use it effectively. Simplicity is not the removal of capability; it is the removal of avoidable friction.
-
-- **Product:** Common operations have clear defaults, focused configuration and useful templates. Advanced settings are available when needed.
-- **Engineering:** Prefer direct solutions, explicit behavior and small interfaces over speculative abstraction.
-- **Design:** Prioritize the canvas, contextual controls, readable labels and progressive disclosure.
-- **Anti-patterns:** Mandatory setup wizards for simple tasks; a node that attempts to do everything; hidden behavior; needless clicks.
-- **Acceptance evidence:** A first-time analyst can import two files, join and export them without code or a developer's intervention; the workflow is understandable when reopened.
-
-### Pillar 2 — Modularity
-
-**Formal statement (proposed):** DataForge shall be composed of cohesive, independently understandable and testable components with explicit responsibilities and well-defined boundaries.
-
-**Rationale:** A modular foundation supports long-term maintenance, incremental development and replacement of individual technologies.
-
-- **Product:** Workflows are assembled from reusable operations with predictable inputs and outputs.
-- **Engineering:** Core execution is independent of UI; nodes and connectors depend on stable contracts, not on one another's internals.
-- **Design:** Reusable controls, node shells, inspectors and interaction patterns form a cohesive visual system.
-- **Anti-patterns:** Circular module dependencies, giant controllers, UI callbacks containing business rules, copy-pasted node implementations.
-- **Acceptance evidence:** A built-in node can be added and tested without modifying unrelated node implementations or importing the desktop framework into the core.
-
-### Pillar 3 — Interconnectivity
-
-**Formal statement (proposed):** DataForge shall communicate naturally with external data sources, destinations, applications and execution environments through well-defined, interoperable interfaces, without unnecessary dependency on a single vendor or ecosystem.
-
-**Rationale:** Analysts work across heterogeneous tools; DataForge should connect them rather than require their replacement.
-
-- **Product:** Workflows can consume and produce common data formats and eventually connect to databases, APIs and cloud services.
-- **Engineering:** Use explicit connector contracts, portable workflow definitions, and a shared execution service accessible to multiple clients.
-- **Design:** Connections and credentials follow recognizable patterns; users can understand what is exchanged and where it goes.
-- **Anti-patterns:** Mandatory cloud account, proprietary data storage as the only export, separate execution implementations for desktop and CLI.
-- **Acceptance evidence:** A supported workflow can be executed from the desktop and headlessly with equivalent results, and its output consumed by an independent application.
-
-### Pillar 4 — Extensibility
-
-**Formal statement (proposed):** DataForge shall enable new operations, integrations and capabilities to be introduced through stable, proportionate extension points without requiring unrelated systems to be redesigned.
-
-**Rationale:** Long-term growth should not require continually rebuilding the foundation.
-
-- **Product:** New nodes, connectors and workflow capabilities can expand the platform over time.
-- **Engineering:** Versioned node contracts and a registry allow controlled additions; defer a public plugin SDK until justified.
-- **Design:** New node categories and configuration controls fit the existing design language.
-- **Anti-patterns:** Global switches scattered throughout the application; premature plugin marketplace; compatibility-breaking changes without a migration plan.
-- **Acceptance evidence:** Adding a representative transformation involves a localized change, metadata and tests, with no changes to the generic graph editor beyond registration if the existing contract suffices.
-
-### Pillar 5 — Transparency
-
-**Formal statement (previously endorsed wording):** DataForge shall make both data transformations and application operations understandable, observable and inspectable. Users should be informed of the application's execution state, progress, results, limitations and errors without unnecessary ambiguity.
-
-**Rationale:** Users must trust both the correctness of their data and the behavior of the application. An unresponsive interface or silent operation undermines that trust.
-
-- **Product:** Inspect node inputs, outputs, schemas, transformation logic, warnings and execution history, subject to explicit retention and preview limits.
-- **Engineering:** Structured execution events, operation-specific metrics, redacted diagnostics and explicit state transitions. Never fabricate progress or claim remote execution status that is not known.
-- **Design:** Show meaningful activity, elapsed time, known progress, honest unknowns, actionable errors and cancellation state.
-- **Anti-patterns:** Fake completion percentages, unlabelled samples, silently swallowed errors, misleading flow animations, unexplained frozen screens.
-- **Acceptance evidence:** During a deliberately slow operation, the UI stays responsive and identifies what is running; an unknown-duration database request reports elapsed time and unknown progress rather than a guessed ETA.
-
-### Pillar 6 — Performance
-
-**Formal statement (proposed):** DataForge shall use computational and graphical resources efficiently, prioritize responsive interaction and measure performance against representative workloads before introducing complexity solely for optimization.
-
-**Rationale:** Time saved by automation should not be lost to slow software or needless resource consumption.
-
-- **Product:** Support practical analyst-sized datasets; communicate workload limits and resource requirements.
-- **Engineering:** Use mature data engines, bounded memory strategies and representative profiling; optimize demonstrated bottlenecks.
-- **Design:** Maintain smooth navigation, bounded previews and responsive feedback while computation runs independently.
-- **Anti-patterns:** Rendering millions of rows directly, loading every dataset twice, speculative distributed computing, unsupported speed claims.
-- **Acceptance evidence:** Benchmarks record runtime, memory, workload and hardware; slow computations do not block interaction; resource exhaustion produces a controlled failure.
-
-### Pillar 7 — User ownership
-
-**Formal statement (proposed):** DataForge shall respect users' ownership and control of their data, workflows, execution environment and decisions, preserving the ability to access and move their work independently of the product wherever practical.
-
-**Rationale:** A tool intended to empower users should not create unnecessary dependence or expose their information without meaningful control.
-
-- **Product:** Local-first operation, portable workflow definitions, standard exports and explicit destinations.
-- **Engineering:** Documented formats, secure external credential storage, bounded caches and safe migration policies.
-- **Design:** Clearly indicate local versus remote operations, overwrite consequences, storage location and privacy settings.
-- **Anti-patterns:** Undisclosed uploads, mandatory telemetry, workflows inaccessible solely because a license expires, silent destructive writes.
-- **Acceptance evidence:** A user can open or export a saved workflow definition without the vendor's online service; source data remains unchanged by default.
-
-### Pillar 8 — Reliability
-
-**Formal statement (proposed):** DataForge shall prioritize correct, predictable and recoverable operation, making failures explicit and protecting user work against avoidable loss, corruption and silent data changes.
-
-**Rationale:** Analysts need trustworthy results, especially when workflows inform financial or operational decisions.
-
-- **Product:** Validation, reproducible parameters, clear failure and retry behavior, safe outputs and recovery.
-- **Engineering:** Tested transformation semantics, transactional or staged writes where supported, explicit resource cleanup and version migrations.
-- **Design:** Clear warnings, consistent states, undo/redo and recovery prompts that avoid ambiguity.
-- **Anti-patterns:** Silent type coercion, silent truncation, declaring success before output commits, automatic retry of non-idempotent writes.
-- **Acceptance evidence:** Failed writes preserve existing files when the destination supports atomic replacement; correctness tests cover nulls, duplicates, types, joins and cancellation.
-
-### Pillar 9 — Accessibility
-
-**Formal statement (proposed):** DataForge shall make data engineering approachable across different levels of technical expertise and support diverse user interaction needs through understandable language, inclusive controls and accessible presentation.
-
-**Rationale:** Usability is not reserved for experts or users with a particular physical interaction style.
-
-- **Product:** Guided workflows, examples, explanations and an unobstructed path to expert controls.
-- **Engineering:** Accessible model metadata, keyboard-reachable commands and testable alternatives to pointer-only actions.
-- **Design:** Sufficient contrast, focus indicators, scalable typography, meaningful labels, non-color status cues and reduced-motion support.
-- **Anti-patterns:** Color as the sole signal; mandatory dragging for core actions; tiny unreadable text; jargon without context.
-- **Acceptance evidence:** Core workflow actions have a keyboard-accessible path; important states remain identifiable in reduced-motion and high-contrast conditions.
-
-### Pillar 10 — Engineering restraint
-
-**Formal statement (proposed):** DataForge shall introduce features, abstractions, dependencies and operational infrastructure only when they address a demonstrated need or protect an important architectural boundary, favoring the simplest adequate solution.
-
-**Rationale:** Unnecessary complexity raises maintenance cost, delays delivery and undermines the other pillars.
-
-- **Product:** Prioritize coherent, reliable features over breadth for its own sake.
-- **Engineering:** Start with a modular local architecture, defer distributed execution and public plugin systems until justified, document significant trade-offs.
-- **Design:** Use a restrained visual language and avoid decoration that competes with information.
-- **Anti-patterns:** Architecture for hypothetical scale; multiple redundant data engines without evidence; microservices merely for fashion; excessive governance for trivial changes.
-- **Acceptance evidence:** Major dependencies have a documented purpose, a licensing review and measured justification; features outside scope are explicitly deferred rather than partially implemented.
+Simplicity, Modularity, Interconnectivity, Extensibility, Transparency, Performance, User ownership, Reliability, Accessibility and Engineering restraint. This list is a navigation summary, not a ranking or a second definition. See framework §3 for statements, rationale, implications, anti-patterns and illustrative acceptance evidence.
 
 ## 1.4 Guiding expressions
 
-These previously discussed statements express the framework rather than add new pillars:
-
-- **The complexity should emerge from what the user builds, not from the difficulty of using the tool.**
-- The user should never have to wonder what their software is doing with their data. In practice this means communicating what is known and explicitly identifying what is not observable.
-- Beautiful at rest. Elegant in motion. Satisfying in execution.
-- Design for a hundred integrations; implement a few excellent ones initially. This is a heuristic, not a connector quota.
-- Code should explain what; documentation should explain why.
+The canonical expressions and their individual statuses are in [Philosophical Framework §5](PHILOSOPHICAL_FRAMEWORK.md). In particular, complexity should emerge from what the user builds, not from the difficulty of using the tool.
 
 ---
 
@@ -281,9 +140,7 @@ The interface should feel like a well-crafted professional instrument: calm, pre
 
 ## 4.1 Interaction Craftsmanship — approved statement
 
-> DataForge shall make interactions feel fluid, precise, responsive and visually rewarding. Every interaction should reinforce the user's sense of clarity, control and accomplishment. Visual feedback and motion shall serve both functional understanding and aesthetic satisfaction, without introducing unnecessary distraction or friction.
-
-This is a formal statement within Design Philosophy, not an eleventh pillar.
+See [Philosophical Framework §5.3](PHILOSOPHICAL_FRAMEWORK.md) for the exact approved statement (F-008). It belongs within Design Philosophy, not as an eleventh pillar. The [Design System §2](DESIGN_SYSTEM.md) translates it into visual and interaction expectations.
 
 ## 4.2 Design principles
 
@@ -299,40 +156,13 @@ Detailed visual tokens and final layout remain open; see Chapter 12.
 
 # 5. Decision-making and architecture governance
 
-**Status: Approved** for the seven-step process and accompanying principles. The ADR template is proposed.
+**Canonical authority:** [Decision-Making Process](DECISION_MAKING_PROCESS.md). The seven-step process and principles of proportionality, conscious trade-offs and reconsideration are approved. Detailed governance conventions remain proposed as recorded there.
 
-1. **Identify the problem.** Define the intended outcome, actual constraints and measurable criteria.
-2. **Evaluate alternatives.** Consider viable options, including doing nothing or a simpler approach.
-3. **Consult the Philosophical Framework.** Assess alignment with the mission and all relevant pillars; surface conflicts.
-4. **Evaluate the three dimensions.** Consider product, engineering and design implications.
-5. **Validate assumptions.** Research, prototype, test and benchmark where justified.
-6. **Document the decision.** Record the rationale, alternatives and trade-offs in an ADR when architecturally significant.
-7. **Implement and evaluate.** Verify results against the original intention and update conclusions if evidence changes.
+For consequential choices, define the problem, compare alternatives, consult the framework, evaluate the three dimensions, validate assumptions, document the decision, and implement and evaluate. This is a summary only. Apply the canonical procedure in proportion to the significance of the choice.
 
-Apply proportionality: a spelling fix need not pass a formal review. Significant, costly-to-reverse changes require a decision record and explicit owner approval. Pillars may conflict; the process is not a mechanical scorecard. Reconsider decisions if assumptions cease to hold, preserving history.
+## 5.1 ADR template
 
-## 5.1 Proposed ADR template
-
-```markdown
-# ADR-000X: [Decision title]
-Status: Proposed | Accepted | Superseded | Rejected
-Date: YYYY-MM-DD
-Owner: [Decision owner]
-
-## Context and problem
-## Requirements and constraints
-## Alternatives (including simpler alternatives)
-## Mission and pillar alignment / trade-offs
-## Product, engineering and design implications
-## Evidence and prototype or benchmark results
-## Decision and rationale
-## Consequences, risks and mitigations
-## Acceptance criteria and verification
-## Reconsideration triggers
-## Related decisions and references
-```
-
-Use immutable historical records: supersede a decision rather than erase the original rationale. Do not record candidates as accepted solely because a coding agent implemented a prototype.
+Use the [standalone ADR template](adr/ADR_TEMPLATE.md) under the governance document's conventions. Preserve original accepted reasoning and use amendments or superseding ADRs for consequential changes. Neither a prototype nor an AI recommendation establishes approval.
 
 ---
 
@@ -730,85 +560,19 @@ Run history should record metadata without retaining full data by default. If in
 
 # 12. DataForge Design System
 
-**Status:** Approved inclusion as a first-class part of the blueprint; approved Interaction Craftsmanship principle. Specific visual decisions below are exploratory requirements and candidates, not a final theme, layout or brand identity.
+**Canonical specialized specification:** [Design System](DESIGN_SYSTEM.md). It owns visual language, component patterns, workspace design, canvas behavior, motion, status presentation, accessibility and design verification. The [Philosophical Framework](PHILOSOPHICAL_FRAMEWORK.md) owns the foundational design philosophy and exact Interaction Craftsmanship statement. Detailed standards and exact visual choices remain proposals or open decisions as recorded in those documents.
 
-## 12.1 Objectives
+The product and engineering plan retains the following cross-cutting design dependencies:
 
-The Design System transforms design philosophy into consistent, reusable implementation. It defines how DataForge looks, behaves, communicates and evolves. It should govern GUI components whether they are hand-written or generated by AI. Start with a compact system covering the components we actually need; expand when product needs justify it.
+- Provide a central graph canvas, contextual configuration, a node library and bounded data inspection, with adaptable layouts; exact geometry and tokens remain open (Design System §§3–8).
+- Keep node configuration explicit, schema-aware where feasible, and separate from execution and inspection. Do not perform expensive remote requests merely on selection (Design System §11).
+- Derive execution feedback from actual engine events; distinguish unknown progress, cancellation, stale results and genuine successful output effects. Motion must not invent work or delay completion (Design System §§9–10; Blueprint §10).
+- Use a paged or virtualized bounded preview model rather than sending an entire dataset to the graphical layer. Keep sample, schema and freshness semantics visible (Design System §12).
+- Provide plain-language, actionable errors, optional technical detail and copyable redacted diagnostics; sharing requires separate user consent (Design System §13; Blueprint §13).
+- Evaluate accessibility, reduced motion, high-DPI rendering, keyboard interaction and assistive technology behavior on the intended platform. WCAG 2.2 is informative where applicable, not a claim of desktop certification (Design System §14).
+- Review experiential quality as well as functionality. Numerical performance targets remain provisional; see Blueprint §14.3 and Design System §16.
 
-## 12.2 Workspace concept
-
-```text
-┌─────────────────────────────────────────────────────────────────┐
-│ DataForge  | Workflow name, save state              Validate Run │
-├─────────────┬───────────────────────────────────┬───────────────┤
-│ Node library│ Workflow canvas                    │ Node inspector│
-│ Search      │   Source A ──┐                     │ Configuration │
-│ Sources     │              ├─ Join ─ Filter     │ Inputs        │
-│ Transform   │   Source B ──┘        │            │ Validation    │
-│ Quality     │                     Output         │ Metrics       │
-│ Outputs     │                                   │ Help          │
-│             ├───────────────────────────────────┤               │
-│             │ Data preview | Schema | Execution │               │
-├─────────────┴───────────────────────────────────┴───────────────┤
-│ Run state · Current operation · Elapsed time · Warnings          │
-└─────────────────────────────────────────────────────────────────┘
-```
-
-This is a conceptual desktop arrangement, not a final wireframe. The canvas is central. The node library and contextual inspector are accessible but collapsible. The data pane supports efficient inspection without hiding the workflow. Use resizable panels and preserve reasonable layouts per user; provide a reset layout option. Test on ordinary laptop and large-monitor configurations, high-DPI displays and accessibility scaling. Do not force a tiny canvas just to show every panel simultaneously.
-
-## 12.3 Visual foundations
-
-| Element | Proposed design direction |
-|---|---|
-| Typography | Calm, professional, readable hierarchy; tabular numerals where data alignment matters; scalable text. Evaluate fonts and redistribution licenses. |
-| Color | Neutral surfaces, restrained accents, semantically distinct state colors; light and dark candidates. Never rely on color alone. |
-| Spacing | Consistent spacing and sizing tokens; compact yet comfortably navigable controls; adjustable table density if useful. |
-| Iconography | Unified icon family, recognizable operation symbols and labels where necessary. Verify licensing. |
-| Surfaces | Purposeful panel boundaries, subtle depth where useful, minimal ornament. |
-| Data presentation | Aligned columns, clear data types, null indicators, consistent numeric formatting, horizontal/vertical navigation. |
-| Status | Text and symbols for queued, running, waiting, warning, succeeded, failed, skipped and stale. Distinguish warning from failure. |
-
-Do not lock color hex codes, fonts, pixel dimensions or animation curves based on the earlier browser mockup. Produce visual explorations and test their clarity before selecting tokens. Once accepted, store semantic design tokens and reusable components centrally; avoid scattered hard-coded colors and sizes.
-
-## 12.4 Canvas and node anatomy
-
-A node should communicate its operation at a glance: title, category, relevant configuration summary, port labels when necessary, and current state. It should not display every configuration field on the canvas. Keep port semantics clear for multiple inputs (e.g., left/right join). Node titles can be user-renamed while retaining the underlying operation identity.
-
-Canvas interactions should include pan, cursor-centered zoom, fit-to-workflow, selection, multi-select, drag, connect, disconnect, rearrange, duplicate, delete and undo/redo. Evaluate alignment guides and optional snap-to-grid. Provide visible invalid-connection feedback, keyboard-accessible connection creation and safe alternatives to drag-only controls. Edges should remain legible as nodes move; performance optimizations such as culling or simplified rendering at low zoom require evidence. Minimap and auto-layout are candidates, not MVP obligations.
-
-## 12.5 Configuration and progressive disclosure
-
-Use a contextual inspector that clearly separates required configuration, optional advanced settings, validation and result inspection. Source categories may expose file, database and API connector types. Join nodes expose supported kinds, keys, cardinality and null/duplicate semantics. Aggregate nodes expose multiple group keys and named measures, each with its input column, function and output alias. Destination nodes expose type, path/connection and overwrite policy.
-
-When feasible, populate column choices from the actual upstream schema. If unavailable, say why and offer a schema refresh or validated manual setting. Avoid opening expensive remote connections merely because a user selects a node. Preserve settings between selection changes, provide inline validation and distinguish missing required data from optional empty fields. Destructive actions must be intentional; simple editing should be reversible without excessive confirmation dialogs.
-
-## 12.6 Motion and Interaction Design
-
-Motion is a functional and aesthetic language, not decoration. Prototype timing and easing rather than declaring final values here. Establish semantic transitions for hover, selection, connect/reject, panel changes, execution start, actual processing/waiting, completion and failure. Running indicators should communicate real state, not imply unknown progress.
-
-| Interaction | Intended experience | Validation approach |
-|---|---|---|
-| Drag/zoom/pan | Direct, precise, fluid and predictable | Frame-time and input-latency measurements during complex canvas operations. |
-| Connecting nodes | Immediate valid/invalid feedback; smooth path | Repeated connection tasks and usability observation. |
-| Selection | Clear highlight and contextual details | No perceptible unnecessary delay; keyboard focus visible. |
-| Node success | Elegant, brief transition to a legible finished state | Users correctly identify completion and warnings without relying on color. |
-| Workflow success | Cohesive finished graph and useful summary | Actual terminal success only after required outputs commit. |
-| Failure/cancellation | Calm, specific, actionable feedback | Clear understanding of completed work, failed effects and next action. |
-
-Reduced-motion mode retains all information and disables nonessential movement. Do not insert delays solely to create drama. The design goal is visual satisfaction from real accomplishment, not points, badges, confetti or gamification. Users may continue inspecting and navigating while a run is active when safe; configuration edits are disabled for the active snapshot or clearly applied only to a future run.
-
-## 12.7 Data inspector and feedback hierarchy
-
-Inspector views: overview, configuration/logic, inputs, outputs, schema, metrics and diagnostics. Combine or progressively reveal these views based on actual use, rather than requiring a tab for every concept. Show sample limits, known counts, sort semantics and stale data state. Use a paged/virtualized table backed by a bounded model; never send a whole dataset to QML or a web UI simply to display the first hundred rows.
-
-Feedback hierarchy: unobtrusive inline status for normal progress, contextual warnings for recoverable concerns, clear failure summaries for terminal errors, optional technical detail for diagnosis. Use plain language: “The right input is missing account_id” plus possible fixes, not just a stack trace. Do not suggest an unverified fix as certain. Provide a copyable redacted diagnostic, with separate user consent for any sharing.
-
-## 12.8 Accessibility and design quality gates
-
-Validate keyboard focus, logical navigation, readable contrast, high-DPI behavior, accessible names/roles, screen reader compatibility where supported, and reduced motion. Use WCAG 2.2 as an informative benchmark for applicable concepts, not as an unsupported claim of desktop accessibility certification. Include accessibility checks in component reviews and test with actual assistive technologies on the target platform.
-
-A feature is not visually complete merely because it is functional. Review legibility, spatial efficiency, consistency, responsiveness, recoverability and craftsmanship before calling it done. The eventual Design System should contain accepted token definitions, component examples, interaction specifications, and documented exceptions.
+The previous detailed Chapter 12 is consolidated into the standalone Design System. Review visual standards there instead of editing this overview as an independent specification.
 
 ---
 
@@ -958,32 +722,9 @@ Keep architecture decisions, prototypes, benchmarks and tests as evidence of dat
 
 ## 17.1 Documentation as source of truth
 
-This blueprint is the first deliverable of the agreed four-step transition: (1) complete the blueprint, (2) translate it into a version-controlled documentation structure, (3) create authoritative `AGENTS.md`, and (4) introduce Codex for evaluation and prototyping. This draft does not execute steps 2–4. The blueprint should eventually be reviewed, split into manageable documents if helpful, and committed to the repository. AI conversation memory is not the authoritative store of project decisions.
+The agreed four-step transition is: (1) complete the blueprint, (2) integrate version-controlled documentation, (3) create authoritative `AGENTS.md`, and (4) introduce Codex for evaluation and prototyping. The integrated review bundle prepares step 2; repository installation, explicit approval boundaries, `AGENTS.md` and onboarding remain pending.
 
-Candidate future repository documentation:
-
-```text
-DataForge/
-  README.md
-  AGENTS.md                     # concise durable instructions (later step)
-  docs/
-    BLUEPRINT.md                # authoritative overview and index
-    PHILOSOPHICAL_FRAMEWORK.md
-    DECISION_MAKING_PROCESS.md
-    PRODUCT_SPECIFICATION.md
-    ARCHITECTURE.md
-    ENGINEERING_STANDARDS.md
-    DESIGN_SYSTEM.md
-    ROADMAP.md
-    PROJECT_STATUS.md
-    adr/
-    research/
-  prototypes/
-  src/
-  tests/
-```
-
-This is a proposed organization, not a directive to scaffold all directories now. Avoid duplicating canonical text across files; use references to the authoritative section. Maintain a version history and decision status so agents can distinguish what is required from what is being evaluated. Requirements may be refined without erasing the rationale for earlier versions.
+Use the [repository documentation index](../README.md). The [Philosophical Framework](PHILOSOPHICAL_FRAMEWORK.md) governs foundational principles, [Decision-Making Process](DECISION_MAKING_PROCESS.md) governs evaluation and approval, this Blueprint governs product and technical planning, and the [Design System](DESIGN_SYSTEM.md), accepted ADRs and future specifications govern their respective details. [Project Status](PROJECT_STATUS.md) owns the current work queue and open-decision snapshot. AI conversation memory is not the authoritative store of project decisions.
 
 ## 17.2 AI-assisted development governance
 
@@ -991,40 +732,11 @@ The owner retains final product and architecture authority. ChatGPT can support 
 
 ## 17.3 Approved decisions carried forward
 
-| ID | Decision | Status |
-|---|---|---|
-| F-001 | Mission: Give people the power of data engineering without its traditional complexity. | Approved |
-| F-002 | Ten pillars and their order; all apply across the three dimensions. | Approved |
-| F-003 | Product, Engineering and Design philosophies implement the foundational framework. | Approved |
-| F-004 | Seven-step decision process; proportionality, conscious trade-offs and reconsideration. | Approved |
-| F-005 | Modular separated layers; UI-independent core; desktop, CLI, Python and scheduling interoperability direction. | Approved direction |
-| F-006 | Inspectable operations and honest, continuous execution communication. | Approved direction; transparency wording preserved |
-| F-007 | Beauty, elegance, clarity, humane interaction and Design System as first-class concerns. | Approved direction |
-| F-008 | Interaction Craftsmanship formal statement (Chapter 4). | Approved |
-| F-009 | Deliberate development, ADRs, independent implementation, quality and learning over haste. | Approved direction |
-| F-010 | Guiding maxim: complexity emerges from what users build, not the difficulty of the tool. | Endorsed |
-
-These are a consolidated record of prior approvals, not a claim that the detailed requirements proposed in this draft are already accepted. Preserve the owner's wording when formalizing them into repository documents.
+See the canonical approval register in [Philosophical Framework §8](PHILOSOPHICAL_FRAMEWORK.md) for F-001–F-010 and the approved documentation hierarchy. The detailed governance approval register is in [Decision-Making Process §13](DECISION_MAKING_PROCESS.md); the design approval register is in [Design System §18](DESIGN_SYSTEM.md). Positive draft reviews do not automatically accept all proposals.
 
 ## 17.4 Open architecture and product decisions
 
-| Proposed ADR / decision | Status | Next evidence or action |
-|---|---|---|
-| ADR-0001: GUI framework | Open; Qt Quick/QML leads | P-01 + P-06; compare licensing, accessibility and real canvas performance. |
-| ADR-0002: Primary data processing engine | Open | P-02; choose a narrow baseline rather than adopt all engines. |
-| ADR-0003: Dataset handles and inspection boundaries | Open | P-03; test materialization, memory and lineage. |
-| ADR-0004: Node contract, registry and graph model | Open | P-04 + P-05; ensure validation, versioning and extensibility. |
-| ADR-0005: Execution worker and cancellation model | Open | P-04; thread/process behavior and resource cleanup. |
-| ADR-0006: Workflow format and compatibility policy | Open; JSON candidate | P-05; schema and migration tests. |
-| ADR-0007: Metadata, cache and artifact policy | Open | P-03/P-04; retention, cleanup and source freshness. |
-| ADR-0008: Credential, trust and connector model | Open | Threat model plus real adapter experiments; headless credential access. |
-| ADR-0009: Distribution and dependency licensing | Open | P-06; review Qt, engines, drivers, fonts and other licenses. |
-| ADR-0010: Design System foundations | Open | Visual explorations and accessibility/interaction prototypes. |
-| PD-001: MVP node list and audience | Proposed | Owner review and P-07; prioritize real analyst tasks. |
-| PD-002: Pricing and product editions | Open | Usability and willingness-to-pay research; cost model. |
-| PD-003: Product name and IP clearance | Open | Independent review before commercial branding/distribution. |
-
-Numbering is proposed and does not create actual accepted ADRs. Every decision must use the approved decision process in proportion to its significance.
+The [Project Status §5](PROJECT_STATUS.md) is the canonical live register for the provisional ADR-0001–ADR-0010 and PD-001–PD-003 references, including current candidates and required evidence. The experiment definitions P-01–P-07 remain in Blueprint §15.1. No tracking identifier implies an accepted ADR. Check the repository before allocating an identifier.
 
 ---
 
@@ -1068,3 +780,7 @@ A comprehensive blueprint need not settle every technical implementation choice 
 
 **DataForge**  
 Beautiful at rest. Elegant in motion. Satisfying in execution.
+
+### Integration history
+
+- 0.1.1 (2026-12-31): Consolidated repeated philosophical, governance and design content into references to canonical documents; retained technical requirements and identifiers. Original v0.1.0 remains the historical planning draft. No new approvals.

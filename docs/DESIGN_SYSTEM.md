@@ -1,6 +1,6 @@
 # DataForge Design System
 
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Date:** December 31, 2026  
 **Owner:** Jim Rudolph  
 **Status:** Review draft incorporating approved design foundations  
@@ -25,13 +25,13 @@ This is a living specification, not a finished brand guide or a collection of fi
 | --- | --- |
 | [PHILOSOPHICAL_FRAMEWORK.md](PHILOSOPHICAL_FRAMEWORK.md) | Foundational authority: mission, ten pillars, three dimensions and approved Interaction Craftsmanship statement. |
 | [DECISION_MAKING_PROCESS.md](DECISION_MAKING_PROCESS.md) | How alternatives are evaluated, approved, recorded and reconsidered. |
-| `PRODUCT_AND_TECHNICAL_BLUEPRINT.md` | Product scope, system boundaries, functional requirements and roadmap. |
+| [PRODUCT_AND_TECHNICAL_BLUEPRINT.md](PRODUCT_AND_TECHNICAL_BLUEPRINT.md) | Product scope, system boundaries, functional requirements and roadmap. |
 | `DESIGN_SYSTEM.md` (this document) | Visual and interaction standards, component contracts and design verification. |
 | `adr/` and future specialized specifications | Accepted decisions and detailed requirements within their scope. |
-| `PROJECT_STATUS.md` | Current work, open decisions and next actions; not an approval authority. |
+| [PROJECT_STATUS.md](PROJECT_STATUS.md) | Current work, open decisions and next actions; not an approval authority. |
 | Root `AGENTS.md` | Concise agent instructions directing contributors to authoritative documents. |
 
-The original blueprint artifact is named `DataForge_Product_and_Technical_Blueprint.md`. The table uses the intended repository filename. During documentation integration, reconcile paths and replace duplicate design specifications in Chapter 12 with references to this document. The existing files are not modified by this draft.
+The [Product and Technical Blueprint](PRODUCT_AND_TECHNICAL_BLUEPRINT.md) retains product and technical requirements; this document owns detailed visual and interaction guidance. The [Project Status](PROJECT_STATUS.md) tracks open design decisions and the [ADR template](adr/ADR_TEMPLATE.md) supports significant design-related architectural choices.
 
 When a conflict arises, establish the relevant authority and approval status, then follow the decision-making process. A design mockup or an existing component is not evidence of an accepted design decision. Product scope is governed by the blueprint, not by the number of possible components described here.
 
@@ -760,7 +760,7 @@ No GUI framework, visual tokens, final layout, animation timings, branding or re
 - [ ] Review configuration, data inspection, accessibility, recovery and security-related presentation rules.
 - [ ] Approve or revise proposed component and token conventions, acceptance criteria and design governance.
 - [ ] Confirm that exact appearance and technical choices remain open pending evidence.
-- [ ] Reconcile links and duplicated blueprint Chapter 12 content during repository integration; retain approved wording in the canonical framework.
+- [ ] Confirm the integrated Blueprint cross-references and canonical framework wording after repository installation.
 - [ ] Record explicit approval of the remaining proposed standards and update the version.
 
 ### 18.4 Version history
@@ -768,6 +768,7 @@ No GUI framework, visual tokens, final layout, animation timings, branding or re
 | Version | Date | Description |
 | --- | --- | --- |
 | 0.1.0 | 2026-12-31 | First standalone review draft. Preserves approved design foundations and expands visual language, canvas interaction, motion, transparency, accessibility, component patterns and design validation. |
+| 0.1.1 | 2026-12-31 | Documentation integration: canonical paths, references and obsolete planning notes reconciled. No substantive approval or technical decision changed. |
 
 ---
 
