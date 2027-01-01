@@ -43,7 +43,7 @@ The owner has approved the following hierarchy. Each document has a distinct are
 | `adr/` and future specialized specifications | Accepted architectural decisions and detailed domain requirements within their scopes. |
 | Root `AGENTS.md` | Concise instructions for coding agents, pointing to the relevant authoritative documents. |
 
-These are planned repository locations; the original blueprint artifact currently has the filename `DataForge_Product_and_Technical_Blueprint.md`. This document does not rename or modify it. When the documentation is integrated into the repository, replace duplicated canonical definitions with references and reconcile any filename differences. The design system and decision-making document will be developed separately. Until that reconciliation is completed, the blueprint remains a review draft and this framework preserves the same approved foundations.
+These are planned repository locations. When the documentation is integrated into the repository, replace duplicated canonical definitions with references and reconcile any filename differences. The design system and decision-making document will be developed separately. Until that reconciliation is completed, the blueprint remains a review draft and this framework preserves the same approved foundations.
 
 If documents conflict, identify the conflict, distinguish approved decisions from proposals, and resolve it through the approved decision-making process. No lower-level specification, ADR or agent instruction may silently override the mission or foundational principles. A proposal does not become binding merely because it appears in a document or implementation.
 
@@ -281,7 +281,7 @@ The blueprint, engineering standards, architecture specifications, ADRs and test
 
 DataForge should be a beautiful, elegant, understandable and humane professional instrument. Aesthetic quality and functional clarity should reinforce each other. Visual design is a foundational concern, not a theme to apply once engineering is finished.
 
-Approved design direction includes visual elegance, efficient use of screen space, intuitive and civil interaction, transparency and the satisfaction of fluid manipulation and successful execution.
+Approved design direction includes visual elegance, efficient use of screen space, intuitive and simple interaction, transparency and the satisfaction of fluid manipulation and successful execution.
 
 Proposed design guidance:
 
